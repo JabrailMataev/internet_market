@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+    {% block main_css %}<link rel="stylesheet" href="{% static 'css/style_for_choice.css' %}">{% endblock %}
+    {% block title %}<title>Вход и регистрация</title>{% endblock %}
+
+{% block content %}
+<div>
+    <h3>Пожалуйста выберите один из пунктов ниже</h3>
+    <a href="{% url 'register' %}">📝 Регистрация</a>
+    <a href="{% url 'login' %}">🔑 Вход</a>
+</div>
+{% endblock %}

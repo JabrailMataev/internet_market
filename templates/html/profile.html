@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+    {% block main_css %}<link rel="stylesheet" href="{% static 'css/style_for_profile.css' %}">{% endblock %}
+    {% block title %}<title>Выход</title>{% endblock %}
+{% block content %}
+    <div>
+        <p>Вы уверены что хотите выйти?</p>
+        <a href="{% url 'logout' %}">Да</a>
+        <a href="{% url 'home' %}">Нет</a>
+    </div>
+{% endblock %}

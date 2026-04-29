@@ -1,0 +1,283 @@
+/* static/css/product_cart.css — в стиле home и basket */
+
+/* Импорт красивых шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+/* Основные стили */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(145deg, #f8fafc 0%, #eef2f8 100%);
+    margin: 0;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Текстурированный фон */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 2px, transparent 2px, transparent 8px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Контейнер для контента */
+form {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Карточка товара */
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h1::before {
+    content: '👕';
+    font-size: 2rem;
+    opacity: 0.8;
+}
+
+/* Стили для всех параграфов */
+p {
+    font-size: 1rem;
+    color: #475569;
+    line-height: 1.6;
+    margin: 1rem 0;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eef2ff;
+}
+
+/* Цена — выделяем */
+p:first-of-type {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #3b82f6;
+    border-bottom: 2px solid #3b82f6;
+    display: inline-block;
+    padding-right: 1rem;
+}
+
+p:first-of-type::before {
+    content: '💰 ';
+    font-weight: normal;
+}
+
+/* Описание */
+p:last-of-type {
+    border-bottom: none;
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 16px;
+    margin: 1rem 0;
+    color: #334155;
+}
+
+p:last-of-type::before {
+    content: '📝 ';
+    font-weight: normal;
+}
+
+/* Форма добавления в корзину */
+form {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(4px);
+    border-radius: 24px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+
+/* Поле ввода количества */
+input[type="number"] {
+    width: 80px;
+    padding: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 40px;
+    font-size: 1rem;
+    text-align: center;
+    font-weight: 500;
+    background: white;
+    transition: all 0.3s;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+}
+
+/* Кнопка добавления */
+button {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.8rem;
+    border-radius: 40px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: 0 2px 8px rgba(59,130,246,0.2);
+    letter-spacing: -0.2px;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(59,130,246,0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Ссылка "Назад" */
+a[href="/"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.9);
+    color: #475569;
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    margin-top: 0.5rem;
+    border: 1px solid #eef2ff;
+}
+
+a[href="/"]::before {
+    content: '←';
+    font-size: 1rem;
+    transition: transform 0.2s;
+}
+
+a[href="/"]:hover {
+    background: white;
+    color: #3b82f6;
+    border-color: #3b82f6;
+    transform: translateX(-4px);
+}
+
+a[href="/"]:hover::before {
+    transform: translateX(-2px);
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    h1::before {
+        font-size: 1.5rem;
+    }
+    
+    p:first-of-type {
+        font-size: 1.2rem;
+    }
+    
+    form {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    input[type="number"] {
+        width: 100%;
+        text-align: center;
+    }
+    
+    button {
+        width: 100%;
+    }
+    
+    a[href="/"] {
+        display: flex;
+        justify-content: center;
+    }
+}
+
+/* Анимация появления */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+h1, p, form, a {
+    animation: fadeInScale 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+p {
+    animation-delay: 0.05s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+form {
+    animation-delay: 0.1s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+a {
+    animation-delay: 0.15s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+/* Тонкий скролл */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}

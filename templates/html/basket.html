@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main_css %}
+    <link rel="stylesheet" href="{% static 'css/style_for_basket.css' %}">
+{% endblock %}
+
+{% block title %}<title>Корзина</title>{% endblock %}
+
+{% block content %}
+<form>
+    {% for item in basket %}
+        <h1>{{ item.product.name }}</h1>
+        <p>Количество: {{ item.quantity }} шт.</p>
+        <a href="{% url 'order' %}">Купить</a>
+        <a href="{% url 'delete' item.id %}">Удалить</a>
+    {% endfor %}
+</form>
+{% endblock %}

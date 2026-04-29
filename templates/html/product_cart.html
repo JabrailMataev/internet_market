@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main_css %}
+    <link rel="stylesheet" href="{% static 'css/style_for_product_cart.css' %}">
+{% endblock %}
+
+{% block title %}<title>{{ product.name }}</title>{% endblock %}
+
+{% block content %}
+<form action="{% url 'add' product.id %}" method="post">
+    {% csrf_token %}
+    <h1>{{ product.name }}</h1>
+    <p>Цена: {{ product.price }} ₽</p>
+    <p>{{ product.description }}</p>
+    <label for="quantity">Количество:<input type="number" name="quantity" id="quantity" value="1" min="1" max="10"></label>
+    <button type="submit">Добавить в корзину</button>
+    <a href="{% url 'home' %}">Назад в каталог</a>
+</form>
+{% endblock %}

@@ -1,0 +1,306 @@
+/* static/css/style_for_login.css — в стиле всего сайта */
+
+/* Импорт красивых шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+/* Основные стили */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(145deg, #f8fafc 0%, #eef2f8 100%);
+    margin: 0;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Текстурированный фон */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 2px, transparent 2px, transparent 8px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Контейнер для контента */
+main {
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Заголовок страницы */
+main::before {
+    content: '📝 Регистрация';
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+/* Форма регистрации */
+form {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(4px);
+    border-radius: 32px;
+    padding: 2rem;
+    box-shadow: 
+        0 1px 2px rgba(0,0,0,0.02),
+        0 12px 30px rgba(0,0,0,0.08),
+        0 4px 8px rgba(0,0,0,0.02);
+    border: 1px solid rgba(255,255,255,0.5);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Стили для параграфов с полями (form.as_p) */
+form p {
+    margin: 0 0 1.25rem 0;
+    position: relative;
+}
+
+/* Стили для полей ввода */
+form input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 48px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: white;
+    transition: all 0.3s;
+    box-sizing: border-box;
+    color: #1e293b;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+    transform: translateY(-1px);
+}
+
+/* Плейсхолдеры */
+form input::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+/* Стили для меток (labels) */
+form label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #334155;
+    margin-bottom: 0.5rem;
+    margin-left: 0.5rem;
+}
+
+/* Иконки для полей */
+form p:nth-of-type(1) input {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%2394a3b8" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>');
+    background-repeat: no-repeat;
+    background-position: 1rem center;
+    background-size: 1.2rem;
+    padding-left: 3rem;
+}
+
+form p:nth-of-type(2) input {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%2394a3b8" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>');
+    background-repeat: no-repeat;
+    background-position: 1rem center;
+    background-size: 1.2rem;
+    padding-left: 3rem;
+}
+
+form p:nth-of-type(3) input {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%2394a3b8" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>');
+    background-repeat: no-repeat;
+    background-position: 1rem center;
+    background-size: 1.2rem;
+    padding-left: 3rem;
+}
+
+form p:nth-of-type(4) input {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%2394a3b8" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>');
+    background-repeat: no-repeat;
+    background-position: 1rem center;
+    background-size: 1.2rem;
+    padding-left: 3rem;
+}
+
+/* Ошибки валидации */
+form .errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0 0;
+    font-size: 0.75rem;
+    color: #ef4444;
+}
+
+form .errorlist li {
+    padding: 0.25rem 0.5rem;
+    background: rgba(239,68,68,0.05);
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* Общие ошибки формы */
+form .nonfield {
+    background: rgba(239,68,68,0.1);
+    border-left: 3px solid #ef4444;
+    padding: 0.75rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: #b91c1c;
+}
+
+/* Кнопка регистрации */
+button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    padding: 0.9rem 1.5rem;
+    border-radius: 48px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    margin-top: 0.5rem;
+    box-shadow: 0 2px 8px rgba(16,185,129,0.2);
+    letter-spacing: -0.2px;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(16,185,129,0.3);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+button[type="submit"]::before {
+    content: '📝 ';
+    font-size: 1rem;
+}
+
+/* Ссылка входа */
+h6 {
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #64748b;
+    margin: 1.5rem 0 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid #eef2ff;
+}
+
+h6 a {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+h6 a:hover {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+    
+    main::before {
+        font-size: 1.4rem;
+        margin-bottom: 0;
+    }
+    
+    form {
+        padding: 1.5rem;
+    }
+    
+    form input {
+        padding: 0.8rem 1rem;
+        padding-left: 2.8rem;
+        font-size: 0.9rem;
+    }
+    
+    button[type="submit"] {
+        padding: 0.8rem;
+        font-size: 0.95rem;
+    }
+    
+    h6 {
+        font-size: 0.75rem;
+    }
+}
+
+/* Анимация появления */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+form, h6 {
+    animation: fadeInUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+form {
+    animation-delay: 0.05s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+h6 {
+    animation-delay: 0.1s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+/* Тонкий скролл */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+    {% block main_css %}<link rel="stylesheet" href="{% static 'css/style_for_home.css' %}">{% endblock %}
+    {% block title %}<title>Магазин одежды</title>{% endblock %}
+{% block content %}
+    <header>
+        <a href="/">Главная</a>
+        <a href="/basket">Корзина</a>
+        <a href="{% url 'profile' %}">Выход</a>
+    </header>
+    {% for product in products %}
+        <p>
+            {{ product.name }} - {{ product.price }} ₽
+            <a href="{% url 'cart' product.id %}">Подробнее</a>
+        </p>
+    {% empty %}
+        <p>Товаров пока нет</p>
+    {% endfor %}
+
+    <footer>
+        <a href="">Поддержка</a>
+        <a href="">О нас</a>
+    </footer>
+{% endblock %}

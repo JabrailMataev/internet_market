@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main_css %}
+    <link rel="stylesheet" href="{% static 'css/style_for_login.css' %}">
+{% endblock %}
+
+{% block title %}<title>Вход</title>{% endblock %}
+
+{% block content %}
+<form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Войти</button>
+    <h6>У вас нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></h6>
+</form>
+{% endblock %}
