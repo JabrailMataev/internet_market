@@ -7,7 +7,7 @@ class RegisterForm(forms.Form):
     '''
     Форма для регистрации с проверкой правильно ли пользователь ввел пароль повторно так же проверяем почту и имя есть ли они в БД
     '''
-    name = forms.CharField(max_length=100, label='Имя')
+    username = forms.CharField(max_length=100, label='Имя')
     email = forms.EmailField(max_length=30, label='Почта')
     password = forms.CharField(
     widget=forms.PasswordInput(attrs = {

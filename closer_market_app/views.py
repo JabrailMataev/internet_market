@@ -93,11 +93,16 @@ class RegisterView(FormView):
     success_url = '/'
 
     def form_valid(self, form):
-        name = form.cleaned_data['name']
+        username = form.cleaned_data['username']
         email = form.cleaned_data['email']
         password = form.cleaned_data['password']
+
+        if not username:
+            form.add_error('name', 'Имя пользователя обязательно')
+            return self.form_invalid(form)
+        
         User.objects.create_user(
-            username = name,
+            username = username,
             email = email,
             password = password
         )
