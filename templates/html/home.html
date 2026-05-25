@@ -6,7 +6,7 @@
     <header>
         <a href="/">Главная</a>
         <a href="/basket">Корзина</a>
-        <a href="{% url 'profile' %}">Выход</a>
+        <a href="{% url 'confirm' %}">Выход</a>
     </header>
     {% for product in products %}
         <p>
@@ -19,6 +19,6 @@
 
     <footer>
         <a href="">Поддержка</a>
-        <a href="">О нас</a>
+        <a href="{% url 'us' %}">О нас</a>
     </footer>
 {% endblock %}

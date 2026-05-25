@@ -6,8 +6,10 @@ urlpatterns = [
     path('choice/', views.ChoiceView.as_view(), name='choice'),
     path('register/', views.RegisterView.as_view(), name='register'),
     path('login/', views.LoginView.as_view(), name='login'),
-    path('profile/', views.ProfileView.as_view(), name='profile'),
+    path('confirm/', views.ConfirmView.as_view(), name='confirm'),
     path('logout/', views.logout_view, name='logout'),
+
+    path('us/', views.UsView.as_view(), name='us'),
 
     path('product_cart/<int:pk>/', views.ProductCartView.as_view(), name='cart'),
 

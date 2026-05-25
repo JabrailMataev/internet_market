@@ -73,10 +73,13 @@ def delete_cart(request, item_id):
 
 
 
-class ProfileView(TemplateView):
+class ConfirmView(TemplateView):
     model = User
-    template_name = 'profile.html'
+    template_name = 'confirm.html'
     context_object_name = 'user'
+
+class UsView(TemplateView):
+    template_name = 'us.html'
 
 class OrderView(TemplateView):
     model = Order
